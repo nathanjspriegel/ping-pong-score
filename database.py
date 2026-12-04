@@ -7,16 +7,28 @@ def create_table():
     connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
 
-    sql_cmd = """CREATE TABLE IF NOT EXISTS game_log (
-    id INTEGER PRIMARY KEY,
-    winner TEXT NOT NULL,
-    loser TEXT NOT NULL,
-    winner_score INTEGER NOT NULL,
-    loser_score INTEGER NOT NULL,
-    game_date DATE NOT NULL
-    )
+    games_table = """ 
+                CREATE TABLE IF NOT EXISTS game_log (
+                id INTEGER PRIMARY KEY,
+                winner TEXT NOT NULL,
+                loser TEXT NOT NULL,
+                winner_score INTEGER NOT NULL,
+                loser_score INTEGER NOT NULL,
+                game_date DATE NOT NULL
+                )
     """
-    cursor.execute(sql_cmd)
+
+    matchup_table = """
+                    CREATE TABLE IF NOT EXISTS matchups (
+                    id INTEGER PRIMARY KEY,
+                    player1 TEXT NOT NULL,
+                    player2 TEXT NOT NULL,
+                    UNIQUE(player1, player2)
+                    )
+    """
+
+    cursor.execute(games_table)
+    cursor.execute(matchup_table)
 
     connection.commit()
     connection.close()
@@ -71,4 +83,20 @@ def get_matchup(player1, player2):
 
     return matchup
 
+def add_matchup(player1, player2):
+    player1 = player1.strip().title()
+    player2 = player2.strip().title()
+    
+    if player1 == player2:
+        raise ValueError("Please dont use the same names.")
+
+    player1, player2 = sorted([player1, player2])
+       
+    connection = sqlite3.connect(DB_FILE)
+    cursor = connection.cursor()
+
+    cursor.execute("INSERT INTO matchups (player1, player2) VALUES (?, ?)", (player1, player2))
+
+    connection.commit()
+    connection.close()
 
