@@ -1,1 +1,1 @@
-from database import add_game, del_game
+from database import add_game, del_game, get_games

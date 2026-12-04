@@ -46,5 +46,16 @@ def del_game(game_id):
     if cursor.rowcount == 0:
         raise ValueError("No game log with corresponding id")
 
+def get_games():
+    connection = sqlite3.connect('game_log.db')
+    cursor = connection.cursor()
+
+    cursor.execute("SELECT * FROM game_log ORDER BY game_date DESC, id DESC")
+    games = cursor.fetchall()
+
+    connection.close()
+
+    return games
+
 
 
