@@ -1,22 +1,23 @@
 import sqlite3
 from datetime import date
 
-connection = sqlite3.connect('game_log.db')
-cursor = connection.cursor()
+def create_table():
+    connection = sqlite3.connect('game_log.db')
+    cursor = connection.cursor()
 
-sql_cmd = """CREATE TABLE IF NOT EXISTS game_log (
-id INTEGER PRIMARY KEY,
-winner TEXT NOT NULL,
-loser TEXT NOT NULL,
-winner_score INTEGER NOT NULL,
-loser_score INTEGER NOT NULL,
-game_date DATE NOT NULL
-)
-"""
-cursor.execute(sql_cmd)
+    sql_cmd = """CREATE TABLE IF NOT EXISTS game_log (
+    id INTEGER PRIMARY KEY,
+    winner TEXT NOT NULL,
+    loser TEXT NOT NULL,
+    winner_score INTEGER NOT NULL,
+    loser_score INTEGER NOT NULL,
+    game_date DATE NOT NULL
+    )
+    """
+    cursor.execute(sql_cmd)
 
-connection.commit()
-connection.close()
+    connection.commit()
+    connection.close()
 
 def add_game(winner_score, loser_score, winner, loser):
     if winner_score <= loser_score:
