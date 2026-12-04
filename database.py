@@ -1,4 +1,5 @@
 import sqlite3
+from datetime import date
 
 connection = sqlite3.connect('game_log.db')
 cursor = connection.cursor()
@@ -9,11 +10,30 @@ winner TEXT NOT NULL,
 loser TEXT NOT NULL,
 winner_score INTEGER NOT NULL,
 loser_score INTEGER NOT NULL,
-date DATE NOT NULL
+game_date DATE NOT NULL
 )
 """
 cursor.execute(sql_cmd)
 
 connection.commit()
 connection.close()
+
+def add_game(winner_score, loser_score, winner, loser):
+    if winner_score <= loser_score:
+        raise ValueError("Winner's score must be greater than loser's score.")
+    connection = sqlite3.connect('game_log.db')
+    cursor = connection.cursor()
+    
+    winner = winner
+    loser = loser
+    winner_score = winner_score
+    loser_score = loser_score
+    game_date = date.today().isoformat()
+
+    cursor.execute("INSERT INTO game_log (winner, loser, winner_score, loser_score, game_date) VALUES (?, ?, ?, ?, ?)", 
+                   (winner, loser, winner_score, loser_score, game_date))
+    connection.commit()
+    connection.close()
+
+
 
