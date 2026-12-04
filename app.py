@@ -1,5 +1,5 @@
 from flask import Flask, render_template, request, redirect, flash
-from database import create_table, get_games, get_matchup, add_game
+from database import create_table, get_games, get_matchup_games, add_game
 
 app = Flask(__name__)
 app.secret_key = "testing"
@@ -13,7 +13,7 @@ def home():
 
 @app.route("/matchup/<player1>/<player2>")
 def matchup(player1, player2):
-    games = get_matchup(player1, player2)
+    games = get_matchup_games(player1, player2)
     return render_template("matchup.html", player1=player1, player2=player2, games=games)
 
 @app.route("/matchup/<player1>/<player2>/add", methods = ["POST", "GET"])

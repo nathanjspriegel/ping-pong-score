@@ -68,7 +68,7 @@ def get_games():
 
     return games
 
-def get_matchup(player1, player2):
+def get_matchup_games(player1, player2):
     connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
 
@@ -100,3 +100,12 @@ def add_matchup(player1, player2):
     connection.commit()
     connection.close()
 
+def get_matchups():
+    connection = sqlite3.connect(DB_FILE)
+    cursor = connection.cursor()
+
+    cursor.execute("SELECT * FROM matchups ORDER BY player1, player2")
+    matchups = cursor.fetchall()
+
+    connection.close()
+    return matchups
