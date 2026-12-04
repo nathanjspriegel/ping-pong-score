@@ -35,5 +35,16 @@ def add_game(winner_score, loser_score, winner, loser):
     connection.commit()
     connection.close()
 
+def del_game(game_id):
+    connection = sqlite3.connect('game_log.db')
+    cursor = connection.cursor()
+
+    cursor.execute("DELETE FROM game_log WHERE id = ?", (game_id,))
+    connection.commit()
+    connection.close()
+
+    if cursor.rowcount == 0:
+        raise ValueError("No game log with corresponding id")
+
 
 
