@@ -16,14 +16,17 @@ def matchup(player1, player2):
     games = get_matchup(player1, player2)
     return render_template("matchup.html", player1=player1, player2=player2, games=games)
 
-@app.route("/matchup/<player1>/<player2>/add", methods = ["POST"])
+@app.route("/matchup/<player1>/<player2>/add", methods = ["POST", "GET"])
 def add(player1, player2):
+    if request.method == "GET":
+        return render_template("add_game.html", player1=player1, player2=player2)
+
     try:
         score1 = int(request.form["score1"])
         score2 = int(request.form["score2"])
     except ValueError:
         flash("Not a valid number!", category="error")
-        return redirect(f"/matchup/{player1}/{player2}")
+        return redirect(f"/matchup/{player1}/{player2}/add")
 
     if score1 > score2:
         winner = player1
@@ -37,7 +40,7 @@ def add(player1, player2):
         loser_score = score1
     else:
         flash("Games can't end in a tie!", category="error")
-        return redirect(f"/matchup/{player1}/{player2}")
+        return redirect(f"/matchup/{player1}/{player2}/add")
     
     add_game(winner, loser, winner_score, loser_score)
 
