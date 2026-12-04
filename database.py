@@ -1,8 +1,10 @@
 import sqlite3
 from datetime import date
 
+DB_FILE = 'game_log.db'
+
 def create_table():
-    connection = sqlite3.connect('game_log.db')
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
 
     sql_cmd = """CREATE TABLE IF NOT EXISTS game_log (
@@ -19,16 +21,12 @@ def create_table():
     connection.commit()
     connection.close()
 
-def add_game(winner_score, loser_score, winner, loser):
+def add_game(winner, loser, winner_score, loser_score):
     if winner_score <= loser_score:
         raise ValueError("Winner's score must be greater than loser's score.")
-    connection = sqlite3.connect('game_log.db')
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
     
-    winner = winner
-    loser = loser
-    winner_score = winner_score
-    loser_score = loser_score
     game_date = date.today().isoformat()
 
     cursor.execute("INSERT INTO game_log (winner, loser, winner_score, loser_score, game_date) VALUES (?, ?, ?, ?, ?)", 
@@ -37,7 +35,7 @@ def add_game(winner_score, loser_score, winner, loser):
     connection.close()
 
 def del_game(game_id):
-    connection = sqlite3.connect('game_log.db')
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
 
     cursor.execute("DELETE FROM game_log WHERE id = ?", (game_id,))
@@ -48,7 +46,7 @@ def del_game(game_id):
         raise ValueError("No game log with corresponding id")
 
 def get_games():
-    connection = sqlite3.connect('game_log.db')
+    connection = sqlite3.connect(DB_FILE)
     cursor = connection.cursor()
 
     cursor.execute("SELECT * FROM game_log ORDER BY game_date DESC, id DESC")
