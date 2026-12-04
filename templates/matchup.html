@@ -1,3 +1,11 @@
+<form method="post" action="/matchup/{{ player1 }}/{{ player2 }}/add">
+  <label for="score1">{{ player1 }}'s Score</label>
+  <input type="number" id="score1" name="score1" min="0" required />
+  <label for="score2">{{ player2 }}'s Score</label>
+  <input type="number" id="score2" name="score2" min="0" required />
+  <button type="submit">Add game</button>
+</form>
+
 <h3>{{ player1 }} vs {{ player2 }}</h3>
 
 <table>
