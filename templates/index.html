@@ -1,0 +1,14 @@
+<table>
+  <tr>
+    <th>Date</th>
+    <th>Score</th>
+    <th>Winner</th>
+  </tr>
+  {% for game in games %}
+  <tr>
+    <td>{{ game[5] }}</td>
+    <td>{{ game[3] }}-{{ game[4] }}</td>
+    <td>{{ game[1] }}</td>
+  </tr>
+  {% endfor %}
+</table>
