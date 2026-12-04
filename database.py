@@ -56,5 +56,19 @@ def get_games():
 
     return games
 
+def get_matchup(player1, player2):
+    connection = sqlite3.connect(DB_FILE)
+    cursor = connection.cursor()
+
+    cursor.execute("""
+                    SELECT * FROM game_log 
+                    WHERE (winner = ? AND loser = ?) OR (winner = ? AND loser = ?)
+                    ORDER BY game_date DESC, id DESC
+                    """, (player1, player2, player2, player1))
+    matchup = cursor.fetchall()
+
+    connection.close()
+
+    return matchup
 
 
